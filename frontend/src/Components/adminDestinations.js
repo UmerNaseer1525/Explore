@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import './adminDestinations.css';
-import { Home, Shield,Users, Map, Gift, Search, Plus, Trash2, X, Check, Tag } from 'lucide-react';
+import { Search, Plus, Trash2, X, Check, Tag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import AdminSidebar from './layout/AdminSidebar';
+import PageHeader from './layout/PageHeader';
 
 const API_BASE_URL = 'http://localhost:8080/api/destinations';
 
 const AdminDestinations = () => {
   const navigate = useNavigate();
-  const currentPath = window.location.pathname.toLowerCase();
 
   const [destinations, setDestinations] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -196,40 +197,14 @@ const AdminDestinations = () => {
 
   return (
     <div className="main-container">
-      {/* Sidebar */}
-      <div className="sidebar">
-        <div className="nav-items">
-          <button className={`sidebar-button ${currentPath === '/adminDashBoard' ? 'active' : ''}`} onClick={() => navigate('/adminDashBoard')}>
-            <Home className="icon" />
-            <span className="label">Dashboard</span>
-          </button>
-          <button className={`sidebar-button ${currentPath === '/adminUsers' ? 'active' : ''}`} onClick={() => navigate('/adminUsers')}>
-            <Users className="icon" />
-            <span className="label">Users</span>
-          </button>
-          <button className={`sidebar-button ${currentPath === '/adminDestinations' ? 'active' : ''}`} onClick={() => navigate('/adminDestinations')}>
-            <Map className="icon" />
-            <span className="label">Destinations</span>
-          </button>
-          <button className={`sidebar-button ${currentPath === '/adminSouvenirs' ? 'active' : ''}`} onClick={() => navigate('/adminSouvenirs')}>
-            <Gift className="icon" />
-            <span className="label">Souvenirs</span>
-          </button>
-          <button
-              className={`sidebar-button ${currentPath.includes('adminsafety') ? 'active' : ''}`}
-              onClick={() => navigate('/adminSafetyGuidelines')}
-            >
-              <Shield className="icon" />
-              <span className="label">Safety</span>
-            </button>
-        </div>
-      </div>
+      <AdminSidebar />
 
-      {/* Main Content */}
       <div className="main-content">
-        <div className="header">
-          <h1 className="title">DESTINATIONS MANAGEMENT</h1>
-        </div>
+        <PageHeader
+          title="Destinations Management"
+          subtitle="Add, edit, and organize travel destinations"
+          showUser={false}
+        />
 
         {/* Action Bar */}
         <div className="action-bar">

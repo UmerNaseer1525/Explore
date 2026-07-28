@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Shield, Home, Clock, Heart, Gift, BarChart } from 'lucide-react';
 import {
   BarChart as RechartsBarChart,
   Bar,
@@ -17,11 +16,13 @@ import {
 } from 'recharts';
 import './reports.css';
 import { useNavigate } from 'react-router-dom';
+import UserSidebar from './layout/UserSidebar';
+import PageHeader from './layout/PageHeader';
+
 const Reports = () => {
   const [activeTab, setActiveTab] = useState('popular');
   const [cart] = useState([]);
-    const navigate = useNavigate();
-    const currentPath = window.location.pathname.toLowerCase();
+  const navigate = useNavigate();
 
   // Dummy data for charts
   const popularDestinations = [
@@ -64,85 +65,22 @@ const Reports = () => {
     { destination: 'Hunza', date: '2024-03-05', duration: 7 }
   ];
 
-  const COLORS = ['#059669', '#10b981', '#34d399', '#86efac', '#bbf7d0'];
-  
-  
- 
+  const COLORS = ['#0f766e', '#14b8a6', '#2dd4bf', '#5eead4', '#99f6e4'];
+
   return (
-     <div className="main-container">
-       {/* Sidebar */}
-       <div className="sidebar">
-         <div className="nav-items">
-           <button
-             className={`sidebar-button ${currentPath === '/dashboard' ? 'active' : ''}`}
-             onClick={() => navigate('/dashboard')}
-           >
-             <Home className="icon" />
-             <span className="label">Dashboard</span>
-           </button>
- 
-           <button
-             className={`sidebar-button ${currentPath === '/history' ? 'active' : ''}`}
-             onClick={() => navigate('/history')}
-           >
-             <Clock className="icon" />
-             <span className="label">History</span>
-           </button>
- 
-           <button
-             className={`sidebar-button ${currentPath === '/budget' ? 'active' : ''}`}
-             onClick={() => navigate('/budget')}
-           >
-             <ShoppingCart className="icon" />
-             <span className="label">Budget</span>
-           </button>
- 
-           <button
-             className={`sidebar-button ${currentPath === '/destinations' ? 'active' : ''}`}
-             onClick={() => navigate('/destinations')}
-           >
-             <Heart className="icon" />
-             <span className="label">Destinations</span>
-           </button>
- 
-           <button
-             className={`sidebar-button ${currentPath === '/souvenirs' ? 'active' : ''}`}
-             onClick={() => navigate('/souvenirs')}
-           >
-             <Gift className="icon" />
-             <span className="label">Souvenirs</span>
-           </button>
-           <button
-             className={`sidebar-button ${currentPath === '/reports' ? 'active' : ''}`}
-             onClick={() => navigate('/reports')}
-           >
-             <BarChart className="icon" />
-             <span className="label">Reports</span>
-           </button>
-           <button
-             className={`sidebar-button ${currentPath === '/safety-guidelines' ? 'active' : ''}`}
-             onClick={() => navigate('/safety-guidelines')}
-           >
-             <Shield className="icon" />
-             <span className="label">Safety</span>
-           </button>
-         </div>
-       </div>
- 
-      {/* Main Content */}
+    <div className="main-container">
+      <UserSidebar />
+
       <div className="main-content">
-        <div className="header">
-          <h1 className="title">TRAVEL REPORTS</h1>
-          <div className="cart-container">
-            <button className="cart-button" onClick={() => navigate('/budget')}>
-              <ShoppingCart className="icon" />
-              {cart.length > 0 && <span className="cart-count">{cart.length}</span>}
-            </button>
-          </div>
-        </div>
+        <PageHeader
+          title="Travel Reports"
+          subtitle="Insights on destinations, seasons, and ratings"
+          showCart
+          cartCount={cart.length}
+        />
 
         {/* Tab Navigation */}
-        <div className="tabs-container">
+        <div className="tabs-container content-panel" style={{ padding: '0.5rem' }}>
           <button 
             className={`tab-button ${activeTab === 'popular' ? 'active' : ''}`}
             onClick={() => setActiveTab('popular')}
@@ -170,7 +108,7 @@ const Reports = () => {
         </div>
 
         {/* Charts */}
-        <div className="reports-section recommendation-box">
+        <div className="reports-section content-panel">
           <h2 className="section-title">
             {activeTab === 'popular' && 'POPULAR DESTINATIONS'}
             {activeTab === 'seasonal' && 'SEASONAL TRENDS'}
@@ -280,7 +218,7 @@ const Reports = () => {
         </div>
 
         {/* Tips Section */}
-        <div className="reports-section recommendation-box tips-section">
+        <div className="reports-section content-panel tips-section">
           <h2 className="section-title">TRAVEL INSIGHTS</h2>
           <div className="tips-content">
             <div className="tip-card">

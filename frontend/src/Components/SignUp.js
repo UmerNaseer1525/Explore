@@ -1,7 +1,13 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { signup, setAuth } from "../services/authService";
+import "../Components/layout/AuthPage.css";
+
+const signupPerks = [
+  "Take a 10-question survey for interest-based recommendations",
+  "Build trip budgets and save plans to your profile",
+  "Track history, explore destinations, and read safety tips",
+];
 
 const SignUp = () => {
   const [email, setEmail] = useState("");
@@ -32,108 +38,91 @@ const SignUp = () => {
     }
   };
 
-  const style = {
-    parent_div: {
-      backgroundColor: "rgba(193, 193, 193, 0.5)",
-      WebkitBackdropFilter: "blur(5px)",
-      backdropFilter: "blur(5px)",
-      marginRight: "250px",
-      width: "400px",
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-      alignItems: "center",
-      boxShadow: "1px 1px 2px rgba(0,0,0,0.2) ,-1px -1px 2px rgba(0,0,0,0.2)",
-      borderRadius: "15px",
-    },
-    title: { fontSize: "30px", color: "darkgreen" },
-    form_div: {
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      gap: "10px",
-      width: "100%",
-    },
-    input_area: {
-      borderRadius: "10px",
-      padding: "15px 10px",
-      width: "65%",
-      border: "none",
-      backgroundColor: "rgb(226, 226, 226)",
-    },
-    label_style: { width: "65%" },
-    button: {
-      width: "67%",
-      borderRadius: "10px",
-      padding: "15px 0px",
-      marginTop: "20px",
-      border: "none",
-      backgroundColor: "darkgreen",
-      color: "white",
-      cursor: loading ? "not-allowed" : "pointer",
-    },
-  };
-
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "flex-end",
-        height: "100vh",
-        width: "100%",
-        backgroundImage: "url(background.jpg)",
-        backgroundPosition: "center",
-        backgroundSize: "cover",
-        backgroundClip: "content-box",
-      }}
-    >
-      <div style={style.parent_div}>
-        <h2 style={style.title}>EXPLORE PAKISTAN</h2>
-        <form onSubmit={handleSignUp} style={style.form_div}>
-          <label style={style.label_style}>Name</label>
-          <input
-            type="text"
-            placeholder="Name"
-            value={userName}
-            onChange={(e) => setUserName(e.target.value)}
-            style={style.input_area}
-            required
-          />
-          <label style={style.label_style}>Email</label>
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            style={style.input_area}
-            required
-          />
-          <label style={style.label_style}>Password</label>
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            style={style.input_area}
-            required
-          />
-          <label style={style.label_style}>Age</label>
-          <input
-            type="number"
-            placeholder="Age"
-            value={age}
-            onChange={(e) => setAge(e.target.value)}
-            style={style.input_area}
-            required
-          />
-          <button type="submit" style={style.button} disabled={loading}>
-            {loading ? "Signing up..." : "Sign Up"}
-          </button>
-        </form>
-        <p style={{ marginBottom: "2rem" }}>
-          already have an account!<Link to={"/login"}> SignIn</Link>
-        </p>
+    <div className="auth-page">
+      <div
+        className="auth-visual"
+        style={{ backgroundImage: "url('/background.jpg')" }}
+      >
+        <div className="auth-visual__overlay" />
+        <div className="auth-visual__content">
+          <h2>Start your Pakistan journey</h2>
+          <p>
+            Create an account to unlock personalized travel planning — from
+            Lahore&apos;s heritage to Hunza&apos;s mountain trails.
+          </p>
+          <ul className="auth-visual__list">
+            {signupPerks.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="auth-panel">
+        <div className="auth-card">
+          <div className="auth-brand">
+            <h1>Create Account</h1>
+            <p>Join Explore Pakistan — it only takes a minute</p>
+          </div>
+          <form onSubmit={handleSignUp} className="auth-form">
+            <div className="auth-field">
+              <label htmlFor="name">Full name</label>
+              <input
+                id="name"
+                type="text"
+                placeholder="Your name"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+                required
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="email">Email address</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                placeholder="Create a secure password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="age">Age</label>
+              <input
+                id="age"
+                type="number"
+                placeholder="Your age"
+                value={age}
+                onChange={(e) => setAge(e.target.value)}
+                min="1"
+                required
+              />
+            </div>
+            <button type="submit" className="auth-submit" disabled={loading}>
+              {loading ? "Creating account..." : "Create Account"}
+            </button>
+          </form>
+          <p className="auth-note">
+            After signup you&apos;ll complete a short interest quiz so we can recommend
+            destinations that match your travel style.
+          </p>
+          <p className="auth-footer">
+            Already registered? <Link to="/login">Sign in instead</Link>
+          </p>
+        </div>
       </div>
     </div>
   );

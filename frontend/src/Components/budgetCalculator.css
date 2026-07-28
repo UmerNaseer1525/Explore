@@ -1,1031 +1,356 @@
-/* Main container */
-.main-container {
-  display: flex;
-  height: 100vh;
-  background-color: #f0fdf4; /* Light background color */
-  overflow: hidden; /* Prevent double scrollbars */
+/* Budget calculator — scoped styles */
+
+.budget-page .budget-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.85fr);
+  gap: 1.25rem;
+  align-items: start;
 }
 
-/* Sidebar */
-.sidebar {
-  width: 6rem;
-  background-color: #bbf7d0;
+.budget-panel__header,
+.budget-main > .budget-panel__header {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding: 1.5rem 0;
-  border-right: 1px solid #86efac;
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100%;
-  overflow-y: auto;
-  z-index: 20; /* Ensure sidebar stays above other elements */
-}
-
-/* Navigation items */
-.nav-items {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  width: 100%;
-  margin-top: 1rem;
-}
-
-/* Sidebar button */
-.sidebar-button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: #bbf7d0;
-  border: none;
-  color: inherit;
-  cursor: pointer;
-  width: 100%;
-  padding: 0.75rem 0;
-  text-align: center;
-  border-left: 4px solid transparent;
-  transition: background-color 0.2s, border-left 0.2s;
-}
-
-/* Active button */
-.sidebar-button.active {
-  border-left: 4px solid #059669;
-  background-color: rgba(5, 150, 105, 0.2);
-}
-
-/* Hover effect */
-.sidebar-button:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Icons */
-.icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  color: #065f46;
-}
-
-.label {
-  font-size: 0.75rem;
-  margin-top: 0.25rem;
-  color: #065f46;
-}
-
-/* Main content */
-.main-content {
-  margin-left: 6rem;
-  padding: 2rem;
-  width: calc(100% - 6rem);
-  overflow-y: auto;
-  flex: 1;
-}
-
-/* Header */
-.header {
-  display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 1rem;
-  border-bottom: 1px solid #86efac;
-  position: sticky;
-  top: 0;
-  background-color: #f0fdf4;
-  z-index: 10;
+  margin-bottom: 1rem;
 }
 
-/* Title */
-.title {
-  font-size: 1.875rem;
-  font-weight: bold;
-  color: #065f46;
+.budget-panel__header h2,
+.budget-summary h2,
+.budget-saved h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--color-text);
 }
 
-/* Cart button */
-.cart-button {
-  background-color: #059669;
-  color: white;
+.budget-link-btn {
   border: none;
-  border-radius: 50%;
-  width: 2.5rem;
-  height: 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  position: relative;
-}
-
-.cart-button:hover {
-  background-color: #047857;
-}
-
-/* Cart count */
-.cart-count {
-  position: absolute;
-  top: -0.25rem;
-  right: -0.25rem;
-  background-color: #ef4444;
-  color: white;
-  font-size: 0.75rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-}
-
-/* Budget section */
-.budget-section {
-  padding: 2rem 0;
-  flex: 1;
-}
-
-/* Budget container */
-.budget-container {
-  background-color: #dcfce7;
-  padding: 1.5rem;
-  border-radius: 0.5rem;
-  border: 1px solid #86efac;
-  overflow: hidden;
-}
-
-/* Budget header */
-.budget-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  position: sticky;
-  top: 0;
-  background-color: #dcfce7;
-  z-index: 5;
-  padding-bottom: 1rem;
-}
-
-/* Section title */
-.section-title {
-  color: #065f46;
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-/* Save button */
-.save-button {
-  display: flex;
-  align-items: center;
-  background-color: #059669;
-  color: white;
-  border: none;
-  border-radius: 0.5rem;
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.save-button:hover {
-  background-color: #047857;
-}
-
-.button-icon {
-  width: 1rem;
-  height: 1rem;
-  margin-right: 0.5rem;
-}
-
-/* Cart table container */
-.cart-table-container {
-  background-color: white;
-  border-radius: 0.5rem;
-  border: 1px solid #86efac;
-  overflow: hidden;
-  margin-bottom: 1.5rem;
-  position: relative;
-}
-
-/* Ensure the cart table container has white background */
-.trip-budget-table .cart-table-container {
-  background-color: white;
-}
-
-/* Cart table */
-.cart-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed; /* Fixed table layout for consistent column widths */
-}
-
-/* Table header - completely reset and redefine */
-.table-header {
-  background-color: white !important;
-  background: white !important;
-  border-bottom: 1px solid #e5e7eb;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.table-header th {
-  padding: 1rem;
+  background: none;
+  color: #dc2626;
   font-weight: 600;
-  color: #065f46 !important;
-  text-align: left;
-  white-space: nowrap;
-  background-color: white !important;
-  background: white !important;
-}
-
-/* Cart item */
-.cart-item {
-  border-top: 1px solid #dcfce7;
-}
-
-.cart-item td {
-  padding: 1rem;
-  color: #374151;
-}
-
-/* Destination cell */
-.destination-cell {
-  min-width: 14rem;
-  width: 25%;
-}
-
-.destination-name {
-  font-weight: 500;
-  color: #065f46;
-}
-
-.activities-list {
   font-size: 0.875rem;
-  color: #6b7280;
-  margin-top: 0.25rem;
+  cursor: pointer;
 }
 
-/* Duration cell */
-.duration-cell {
-  width: 15%;
+.budget-main,
+.budget-summary,
+.budget-saved {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.budget-summary {
+  position: sticky;
+  top: 1rem;
+}
+
+.budget-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--color-text-muted);
+}
+
+.trip-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.trip-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  background: #fafafa;
+}
+
+.trip-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.trip-card__top h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.trip-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.trip-card__remove {
+  border: none;
+  background: #fef2f2;
+  color: #dc2626;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.trip-card__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.trip-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.trip-card__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .duration-controls {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-}
-
-.counter-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  background-color: #dcfce7;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.counter-button:hover {
-  background-color: #bbf7d0;
-}
-
-.counter-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.counter-icon {
-  width: 1rem;
-  height: 1rem;
-  color: #065f46;
-}
-
-.duration-value {
-  margin: 0 1rem;
-  font-weight: 500;
-}
-
-/* Item total */
-.item-total {
-  font-weight: 500;
-  text-align: right;
-  color: #065f46;
-}
-
-/* Remove cell */
-.remove-cell {
-  width: 5%;
-  text-align: center;
-}
-
-.remove-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #ef4444;
-  transition: color 0.2s;
-}
-
-.remove-button:hover {
-  color: #b91c1c;
-}
-
-.remove-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-/* Empty cart */
-.empty-cart td {
-  padding: 1.5rem;
-  text-align: center;
-  color: #6b7280;
-}
-
-/* Cost summary section */
-.cost-summary-section {
-  display: flex;
-  gap: 1.5rem;
-}
-
-/* Cost breakdown */
-.cost-breakdown {
-  flex: 1;
-  background-color: white;
-  padding: 1.5rem;
-  border-radius: 0.5rem;
-  border: 1px solid #86efac;
-}
-
-/* Total summary */
-.total-summary {
-  width: 33.333%;
-  background-color: white;
-  padding: 1.5rem;
-  border-radius: 0.5rem;
-  border: 1px solid #86efac;
-}
-
-/* Summary title */
-.summary-title {
-  color: #065f46;
-  font-size: 1.125rem;
-  font-weight: 500;
-  margin-bottom: 1rem;
-}
-
-/* Breakdown item */
-.breakdown-item {
-  margin-bottom: 1.5rem;
-}
-
-.breakdown-item:last-child {
-  margin-bottom: 0;
-}
-
-/* Breakdown title */
-.breakdown-title {
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-
-/* Breakdown details */
-.breakdown-details {
-  display: flex;
-  flex-direction: column;
   gap: 0.5rem;
 }
 
-/* Breakdown row */
-.breakdown-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.875rem;
-  color: #4b5563;
+.duration-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: white;
+  color: #0f766e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
 
-/* Subtotal row */
-.breakdown-row.subtotal {
-  font-weight: 500;
-  color: #065f46;
-  padding-top: 0.5rem;
-  border-top: 1px solid #dcfce7;
-  margin-top: 0.5rem;
+.duration-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-/* Summary details */
-.summary-details {
+.trip-card__breakdown {
+  border-top: 1px dashed var(--color-border);
+  padding-top: 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
 }
 
-/* Summary row */
-.summary-row {
+.trip-card__breakdown > div {
   display: flex;
   justify-content: space-between;
-  color: #4b5563;
+  gap: 1rem;
 }
 
-/* Total row */
-.summary-row.total {
-  font-weight: 500;
-  font-size: 1.125rem;
-  color: #065f46;
-  padding-top: 0.75rem;
-  border-top: 1px solid #dcfce7;
+.trip-card__total {
   margin-top: 0.25rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--color-border);
+  font-weight: 700;
+  color: #0f766e !important;
 }
 
-/* Checkout button */
-.checkout-button {
-  width: 100%;
-  background-color: #059669;
-  color: white;
-  border: none;
-  border-radius: 0.5rem;
-  padding: 0.75rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  margin-top: 1.5rem;
-}
-
-.checkout-button:hover {
-  background-color: #047857;
-}
-
-/* Add more button */
-.add-more-button {
-  width: 100%;
-  background-color: transparent;
-  color: #059669;
-  border: 1px solid #059669;
-  border-radius: 0.5rem;
-  padding: 0.75rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  margin-top: 0.5rem;
-}
-
-.add-more-button:hover {
-  background-color: #f0fdf4;
-}
-
-/* Budget estimator specific fixes */
-.trip-budget-table {
-  position: relative;
-  overflow: auto;
-  max-height: 400px; /* Adjust as needed */
-  border-radius: 0.5rem;
-  background-color: white; /* Ensure entire table has white background */
-}
-
-.trip-budget-table .table-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background-color: white; /* Changed to white from #bbf7d0 */
-}
-
-/* Ensure all table elements have white background */
-.trip-budget-table thead,
-.trip-budget-table thead tr {
-  background-color: white;
-}
-
-/* Column width adjustments */
-.accommodation-cell, .transport-cell, .cost-per-day-cell {
-  width: 15%;
-}
-
-.total-cell {
-  width: 10%;
-}
-
-/* Responsive adjustments */
-@media (max-width: 1024px) {
-  .cost-summary-section {
-    flex-direction: column;
-  }
-  
-  .total-summary {
-    width: 100%;
-  }
-}
-
-@media (max-width: 768px) {
-  .main-content {
-    margin-left: 0;
-    width: 100%;
-    padding: 1rem;
-  }
-  
-  .sidebar {
-    width: 4rem;
-    padding: 1rem 0;
-  }
-  
-  .label {
-    display: none;
-  }
-  
-  .cart-table {
-    display: block;
-    overflow-x: auto;
-  }
-  
-  .cart-table thead,
-  .cart-table tbody,
-  .cart-table tr {
-    display: block;
-    width: 100%;
-  }
-  
-  .cart-table tr {
-    margin-bottom: 1rem;
-  }
-  
-  .cart-table td,
-  .cart-table th {
-    display: block;
-    text-align: right;
-    padding: 0.5rem;
-  }
-  
-  .cart-table td::before {
-    content: attr(data-label);
-    float: left;
-    font-weight: 500;
-  }
-  
-  /* Special case for the budget estimator in mobile view */
-  .trip-budget-table {
-    max-height: none;
-  }
-  
-  .trip-budget-table .table-header {
-    position: relative;
-  }
-}
-
-/* Fix for small screens */
-@media (max-width: 480px) {
-  .budget-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-  
-  .save-button {
-    width: 100%;
-    justify-content: center;
-  }
-}
-/* Fix for table header alignment */
-.trip-budget-table th,
-.trip-budget-table td {
-  box-sizing: border-box;
-  padding: 1rem;
-}
-
-/* Make sure headers align with content */
-.trip-budget-table th:nth-child(1), 
-.trip-budget-table td:nth-child(1) {
-  width: 25%;
-  min-width: 14rem;
-  text-align: left;
-}
-
-.trip-budget-table th:nth-child(2), 
-.trip-budget-table td:nth-child(2) {
-  width: 15%;
-  text-align: center;
-}
-
-.trip-budget-table th:nth-child(3), 
-.trip-budget-table td:nth-child(3) {
-  width: 15%;
-  text-align: left;
-}
-
-.trip-budget-table th:nth-child(4), 
-.trip-budget-table td:nth-child(4) {
-  width: 15%;
-  text-align: left;
-}
-
-.trip-budget-table th:nth-child(5), 
-.trip-budget-table td:nth-child(5) {
-  width: 15%;
-  text-align: right;
-}
-
-.trip-budget-table th:nth-child(6), 
-.trip-budget-table td:nth-child(6) {
-  width: 15%;
-  text-align: right;
-}
-
-.trip-budget-table th:nth-child(7), 
-.trip-budget-table td:nth-child(7) {
-  width: 5%;
-  text-align: center;
-}
-
-/* Specifically targeting the green background in the trip-budget-table */
-.trip-budget-table,
-.trip-budget-table > table,
-.trip-budget-table table {
-  background-color: white !important;
-  background: white !important;
-}
-
-/* Target every element within the table to be extra sure */
-.trip-budget-table * {
-  background-color: inherit;
-}
-
-/* Maintain sticky header */
-.trip-budget-table thead {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background-color: white !important;
-}
-
-/* Examining your screenshot more carefully, let's specifically target the table row */
-tr[role="row"],
-tr[role="row"] th,
-.trip-budget-table tr,
-.trip-budget-table tr th,
-.trip-budget-table > thead,
-.trip-budget-table > thead > tr,
-.trip-budget-table > thead > tr > th {
-  background-color: white !important;
-  background: white !important;
-}
-
-/* Changed to white background for header */
-.table-header {
-  background-color: white;
-}
-
-.trip-budget-table th {
-  padding: 1rem;
-  font-weight: 600;
-  color: #065f46; /* Dark green text for contrast on white */
-  text-align: left;
-  background-color: white; /* White background */
-}
-
-/* Alternating row colors for better readability */
-.trip-budget-table tbody tr:nth-child(odd) {
-  background-color: #f0fdf4; /* Light green background */
-}
-
-.trip-budget-table tbody tr:nth-child(even) {
-  background-color: #dcfce7; /* Slightly darker green for alternating rows */
-}
-
-/* Hover effect on rows */
-.trip-budget-table tbody tr:hover {
-  background-color: #bbf7d0; /* Highlight on hover */
-}
-
-/* Ensure the buttons maintain green theme */
-.counter-button {
-  background-color: #dcfce7;
-}
-
-.counter-button:hover {
-  background-color: #bbf7d0;
-}
-
-.save-button, .checkout-button {
-  background-color: #059669;
-}
-
-.save-button:hover, .checkout-button:hover {
-  background-color: #047857;
-}
-
-/* Modal Overlay - Used for both thank you and rating popup */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+.budget-summary__rows {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 50;
-  animation: fadeIn 0.3s ease-out;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 1rem 0 1.25rem;
+  font-size: 0.9rem;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.budget-summary__rows > div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-muted);
 }
 
-/* Thank You Modal */
-.thank-you-modal {
-  background-color: white;
-  border-radius: 0.5rem;
-  padding: 2rem;
-  max-width: 500px;
-  width: 90%;
-  text-align: center;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  animation: slideIn 0.4s ease-out;
+.budget-summary__grand {
+  margin-top: 0.35rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 1rem !important;
+  font-weight: 700;
+  color: var(--color-text) !important;
 }
 
-.thank-you-modal h2 {
-  color: #065f46;
-  margin-bottom: 1rem;
-  font-size: 1.75rem;
+.budget-summary__grand span:last-child {
+  color: #0f766e;
+  font-size: 1.2rem;
 }
 
-.thank-you-modal p {
-  color: #4b5563;
+.budget-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
   margin-bottom: 0.5rem;
-  font-size: 1.1rem;
+  border: none;
 }
 
-/* Rating Modal */
-.rating-modal {
-  background-color: white;
-  border-radius: 0.5rem;
-  padding: 2rem;
-  max-width: 500px;
-  width: 90%;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  animation: slideIn 0.4s ease-out;
+.budget-btn--primary {
+  background: linear-gradient(135deg, #2dd4bf, #0f766e);
+  color: white;
 }
 
-@keyframes slideIn {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+.budget-btn--outline {
+  background: white;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
 }
 
-.rating-header {
+.budget-btn--muted {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.budget-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.budget-alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
-}
-
-.rating-header h2 {
-  color: #065f46;
-  font-size: 1.5rem;
-  margin: 0;
-}
-
-.close-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #6B7280;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.2s;
-}
-
-.close-button:hover {
-  color: #374151;
-}
-
-.rating-modal p {
-  color: #4b5563;
-  margin-bottom: 1.5rem;
-  font-size: 1rem;
-}
-
-.star-rating {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.star-icon {
-  cursor: pointer;
-  transition: transform 0.2s, fill 0.2s;
-}
-
-.star-icon:hover {
-  transform: scale(1.1);
-}
-
-.rating-feedback {
-  margin-bottom: 1.5rem;
-}
-
-.feedback-textarea {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.375rem;
-  resize: vertical;
-  font-family: inherit;
   font-size: 0.875rem;
 }
 
-.feedback-textarea:focus {
-  outline: none;
-  border-color: #059669;
-  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
-}
-
-.submit-rating-button {
-  background-color: #059669;
-  color: white;
-  border: none;
-  border-radius: 0.375rem;
-  padding: 0.75rem 1.5rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  width: 100%;
-}
-
-.submit-rating-button:hover {
-  background-color: #047857;
-}
-
-.submit-rating-button:disabled {
-  background-color: #9ca3af;
-  cursor: not-allowed;
-}
-
-/* Responsive adjustments */
-@media (max-width: 480px) {
-  .thank-you-modal,
-  .rating-modal {
-    padding: 1.5rem;
-  }
-  
-  .star-rating {
-    gap: 0.5rem;
-  }
-  
-  .star-icon {
-    width: 28px;
-    height: 28px;
-  }
-}
-/* Add these styles to your existing budgetCalculator.css file */
-
-/* Loading indicator */
-.loading-indicator {
-  background-color: rgba(0, 0, 0, 0.7);
-  color: white;
-  padding: 10px 20px;
-  border-radius: 4px;
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1000;
-  animation: fadeIn 0.3s ease-in;
-}
-
-/* Error message */
-.error-message {
-  background-color: #fee2e2;
-  border: 1px solid #ef4444;
+.budget-alert--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
   color: #b91c1c;
-  padding: 12px 16px;
-  border-radius: 4px;
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
-.close-error {
+.budget-alert--info {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.budget-alert__close {
+  border: none;
   background: none;
-  border: none;
-  font-size: 18px;
+  font-size: 1.25rem;
   cursor: pointer;
-  color: #b91c1c;
+  color: inherit;
 }
 
-/* Saved calculations section */
-.saved-calculations-section {
-  margin-top: 30px;
-  padding: 20px;
-  background-color: #f9fafb;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+.budget-saved {
+  margin-top: 1.25rem;
 }
 
-.saved-items-container {
+.budget-saved__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.85rem;
 }
 
-.saved-calculation-item {
-  background-color: white;
-  border-radius: 6px;
-  padding: 16px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s, box-shadow 0.2s;
+.budget-saved__card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  background: #fafafa;
 }
 
-.saved-calculation-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.saved-item-header {
+.budget-saved__head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
-  border-bottom: 1px solid #e5e7eb;
-  padding-bottom: 8px;
+  gap: 0.5rem;
 }
 
-.saved-item-header h4 {
+.budget-saved__head h3 {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 0.95rem;
 }
 
-.delete-saved-button {
-  background: none;
-  border: none;
-  color: #6b7280;
-  cursor: pointer;
-  padding: 4px;
+.budget-saved__card p {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* Modals */
+.budget-page .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  z-index: 200;
+  padding: 1rem;
 }
 
-.delete-saved-button:hover {
-  color: #ef4444;
-  background-color: #fee2e2;
+.budget-page .thank-you-modal,
+.budget-page .rating-modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
 }
 
-.saved-item-details {
-  font-size: 14px;
-}
-
-.saved-item-row {
+.budget-page .rating-header {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 6px;
+  align-items: center;
 }
 
-.saved-item-row span:first-child {
-  color: #6b7280;
+.budget-page .star-rating {
+  display: flex;
+  gap: 0.35rem;
+  margin: 1rem 0;
 }
 
-.save-calculation-button {
-  background-color: #4b5563;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 12px 20px;
-  font-size: 16px;
-  font-weight: 600;
+.budget-page .submit-rating-button {
   width: 100%;
-  margin-top: 12px;
+  padding: 0.7rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: #0f766e;
+  color: white;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
 }
 
-.save-calculation-button:hover {
-  background-color: #374151;
-}
+@media (max-width: 960px) {
+  .budget-page .budget-layout {
+    grid-template-columns: 1fr;
+  }
 
-.save-calculation-button:disabled {
-  background-color: #9ca3af;
-  cursor: not-allowed;
-}
+  .budget-summary {
+    position: static;
+  }
 
-/* Animation for loading and modals */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .saved-items-container {
+  .trip-card__grid {
     grid-template-columns: 1fr;
   }
 }

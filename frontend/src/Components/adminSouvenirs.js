@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './adminSouvenirs.css';
-import { ShoppingCart, Shield, Home, Users, Map, Gift, Search, MapPin, Plus, Trash2, X, Check, Tag } from 'lucide-react';
+import { Search, MapPin, Plus, Trash2, X, Check, Tag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import AdminSidebar from './layout/AdminSidebar';
+import PageHeader from './layout/PageHeader';
 
 const AdminSouvenirs = () => {
   const navigate = useNavigate();
-  const currentPath = window.location.pathname.toLowerCase();
   const [souvenirs, setSouvenirs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -242,56 +243,14 @@ if (isNaN(priceValue) || priceValue <= 0) {
 
   return (
     <div className="main-container">
-      <div className="sidebar">
-        <div className="sidebar-content">
-          <div className="nav-items">
-            <button
-              className={`sidebar-button ${currentPath.includes('admindashboard') ? 'active' : ''}`}
-              onClick={() => navigate('/adminDashboard')}
-            >
-              <Home className="icon" />
-              <span className="label">Dashboard</span>
-            </button>
-
-            <button
-              className={`sidebar-button ${currentPath.includes('adminusers') ? 'active' : ''}`}
-              onClick={() => navigate('/adminUsers')}
-            >
-              <Users className="icon" />
-              <span className="label">Users</span>
-            </button>
-
-            <button
-              className={`sidebar-button ${currentPath.includes('admindestinations') ? 'active' : ''}`}
-              onClick={() => navigate('/adminDestinations')}
-            >
-              <Map className="icon" />
-              <span className="label">Destinations</span>
-            </button>
-
-            <button
-              className={`sidebar-button ${currentPath.includes('adminsouvenirs') ? 'active' : ''}`}
-              onClick={() => navigate('/adminSouvenirs')}
-            >
-              <Gift className="icon" />
-              <span className="label">Souvenirs</span>
-            </button>
-
-            <button
-              className={`sidebar-button ${currentPath.includes('adminsafety') ? 'active' : ''}`}
-              onClick={() => navigate('/adminSafetyGuidelines')}
-            >
-              <Shield className="icon" />
-              <span className="label">Safety</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <AdminSidebar />
 
       <div className="main-content">
-        <div className="header">
-          <h1 className="title">SOUVENIRS MANAGEMENT</h1>
-        </div>
+        <PageHeader
+          title="Souvenirs Management"
+          subtitle="Manage traditional crafts and regional products"
+          showUser={false}
+        />
 
         <div className="action-bar">
           <div className="search-container">

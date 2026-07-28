@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import './destinations.css';
-// Explicitly import all icons to avoid any issues
-import { ShoppingCart, BarChart, Shield, Home, Clock, Heart, Gift, Search, MapPin, Star, Plus, ShoppingBag } from 'lucide-react';
+import { Search, MapPin, Star, Plus, ShoppingBag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import UserSidebar from './layout/UserSidebar';
+import PageHeader from './layout/PageHeader';
 
 const API_BASE_URL = 'http://localhost:8080/api/destinations';
 
 const Destinations = () => {
   const navigate = useNavigate();
-  const currentPath = window.location.pathname.toLowerCase();
 
   const [destinations, setDestinations] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -179,81 +179,15 @@ const Destinations = () => {
 
   return (
     <div className="main-container">
-      {/* Sidebar */}
-      <div className="sidebar">
-        <div className="nav-items">
-          <button
-            className={`sidebar-button ${currentPath === '/dashboard' ? 'active' : ''}`}
-            onClick={() => navigate('/dashboard')}
-          >
-            <Home className="icon" />
-            <span className="label">Dashboard</span>
-          </button>
+      <UserSidebar />
 
-          <button
-            className={`sidebar-button ${currentPath === '/history' ? 'active' : ''}`}
-            onClick={() => navigate('/history')}
-          >
-            <Clock className="icon" />
-            <span className="label">History</span>
-          </button>
-
-          <button
-            className={`sidebar-button ${currentPath === '/budget' ? 'active' : ''}`}
-            onClick={() => navigate('/budget')}
-          >
-            <ShoppingCart className="icon" />
-            <span className="cart-button-container">
-              <span className="label">Budget</span>
-              {cart.length > 0 && <span className="sidebar-cart-count">{cart.length}</span>}
-            </span>
-          </button>
-
-          <button
-            className={`sidebar-button ${currentPath === '/destinations' ? 'active' : ''}`}
-            onClick={() => navigate('/destinations')}
-          >
-            <Heart className="icon" />
-            <span className="label">Destinations</span>
-          </button>
-
-          <button
-            className={`sidebar-button ${currentPath === '/souvenirs' ? 'active' : ''}`}
-            onClick={() => navigate('/souvenirs')}
-          >
-            <Gift className="icon" />
-            <span className="label">Souvenirs</span>
-          </button>
-          
-          <button
-            className={`sidebar-button ${currentPath === '/reports' ? 'active' : ''}`}
-            onClick={() => navigate('/reports')}
-          >
-            <BarChart className="icon" />
-            <span className="label">Reports</span>
-          </button>
-          
-          <button
-            className={`sidebar-button ${currentPath === '/safety-guidelines' ? 'active' : ''}`}
-            onClick={() => navigate('/safety-guidelines')}
-          >
-            <Shield className="icon" />
-            <span className="label">Safety</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main Content */}
       <div className="main-content">
-        <div className="header">
-          <h1 className="title">DESTINATIONS</h1>
-          <div className="cart-container">
-            <button className="cart-button" onClick={() => navigate('/budget')} aria-label="View Budget">
-              <ShoppingCart size={24} />
-              {cart.length > 0 && <span className="cart-count" key={cart.length}>{cart.length}</span>}
-            </button>
-          </div>
-        </div>
+        <PageHeader
+          title="Destinations"
+          subtitle="Browse and add Pakistan's top travel spots to your plan"
+          showCart
+          cartCount={cart.length}
+        />
 
         <div className="destinations-section">
           {/* Search and Filter Bar */}

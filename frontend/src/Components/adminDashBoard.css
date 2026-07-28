@@ -1,128 +1,13 @@
 /* Admin Dashboard Styles */
 
-/* Base Layout */
 .main-container {
-    display: flex;
-    height: 100vh;
-    background-color: #f0fdf4;
-  }
-  
-  /* Sidebar */
-  .sidebar {
-    width: 6rem;
-    background-color: #bbf7d0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 1.5rem 0;
-    border-right: 1px solid #86efac;
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100%;
-    overflow-y: auto;
-  }
-  
-  /* Navigation items */
-  .nav-items {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    width: 100%;
-    margin-top: 1rem;
-  }
-  
-  /* Sidebar button */
-  .sidebar-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: transparent;
-    border: none;
-    color: #059669;
-    cursor: pointer;
-    width: 100%;
-    padding: 0.75rem 0;
-    text-align: center;
-    border-left: 4px solid transparent;
-    transition: background-color 0.2s, border-left 0.2s;
-  }
-  
-  .sidebar-button .icon {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-  
-  .sidebar-button .label {
-    font-size: 0.625rem;
-    margin-top: 0.25rem;
-  }
-  
-  /* Active button */
-  .sidebar-button.active {
-    border-left: 4px solid #059669;
-    background-color: rgba(5, 150, 105, 0.2);
-    color: #065f46;
-  }
-  
-  /* Hover effect */
-  .sidebar-button:hover {
-    background-color: rgba(5, 150, 105, 0.1);
-  }
-  
-  /* Main content */
-  .main-content {
-    margin-left: 6rem;
-    padding: 2rem;
-    width: calc(100% - 6rem);
-    overflow-y: auto;
-  }
-  
-  /* Header */
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 1rem;
-    margin-bottom: 2rem;
-    border-bottom: 1px solid #86efac;
-  }
-  
-  /* Title */
-  .title {
-    font-size: 1.875rem;
-    font-weight: bold;
-    color: #065f46;
-    margin: 0;
-  }
-  
-  /* Date display */
-  .date-display {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background-color: #dcfce7;
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    border: 1px solid #86efac;
-  }
-  
-  .date-icon {
-    width: 1rem;
-    height: 1rem;
-    color: #065f46;
-  }
-  
-  .date-value {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: #065f46;
-  }
-  
-  /* Stats Grid */
-  .stats-grid {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* Stats Grid */
+.stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1.5rem;
@@ -130,9 +15,9 @@
   }
   
   .stat-card {
-    background-color: white;
-    border-radius: 0.5rem;
-    border: 1px solid #86efac;
+    background-color: var(--color-bg-elevated);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
     padding: 1.5rem;
     display: flex;
     align-items: center;
@@ -140,7 +25,7 @@
   }
   
   .stat-icon {
-    background-color: #f0fdf4;
+    background-color: var(--color-success-bg);
     padding: 1rem;
     border-radius: 0.5rem;
     margin-right: 1rem;
@@ -149,7 +34,7 @@
   .stat-icon .icon {
     width: 1.5rem;
     height: 1.5rem;
-    color: #059669;
+    color: var(--color-primary);
   }
   
   .stat-content {
@@ -256,7 +141,7 @@
   .view-all-button {
     background-color: transparent;
     border: none;
-    color: #059669;
+    color: var(--color-primary);
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: underline;
@@ -331,38 +216,6 @@
   
   /* Responsive adjustments */
   @media (max-width: 768px) {
-    .main-container {
-      flex-direction: column;
-    }
-    
-    .sidebar {
-      width: 100%;
-      height: auto;
-      flex-direction: row;
-      padding: 0.5rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    
-    .nav-items {
-      flex-direction: row;
-      width: 100%;
-      justify-content: space-around;
-    }
-    
-    .main-content {
-      margin-left: 0;
-      width: 100%;
-      padding: 1rem;
-    }
-    
-    .header {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-    
     .stats-grid {
       grid-template-columns: 1fr;
     }

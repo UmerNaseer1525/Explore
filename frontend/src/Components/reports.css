@@ -1,147 +1,170 @@
-/* Import base styles from userDashBoard.css (applied through React import) */
-/* Additional styles specific to Reports */
-@import './userDashBoard.css';
-/* Chart container */
 .chart-container {
-    width: 100%;
-    margin-top: 1.5rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.chart {
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  margin-bottom: 1rem;
+}
+
+.chart-description {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f0fdfa;
+  border-radius: var(--radius-sm);
+  color: #475569;
+  line-height: 1.6;
+  font-size: 0.9rem;
+  border: 1px solid #ccfbf1;
+}
+
+.reports-section {
+  margin-bottom: 1.5rem;
+}
+
+.tabs-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.tab-button {
+  flex: 1;
+  min-width: 140px;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.tab-button:hover {
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.tab-button.active {
+  background: linear-gradient(135deg, #2dd4bf, #0f766e);
+  color: white;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+}
+
+.history-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.travel-history-chart,
+.history-table {
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+.history-table h3 {
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+th {
+  background: #f0fdfa;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+tr:hover {
+  background: #f8fafc;
+}
+
+.tips-section {
+  margin-top: 0.5rem;
+}
+
+.tips-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.tip-card {
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+.tip-header {
+  color: #0f766e;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  border-bottom: 2px solid #ccfbf1;
+  padding-bottom: 0.45rem;
+}
+
+.tip-card p {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #f0fdfa !important;
+  border: 1px solid #99f6e4 !important;
+}
+
+.recharts-tooltip-label {
+  color: #0f766e !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chart {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@media (max-width: 768px) {
+  .tab-button {
+    min-width: calc(50% - 0.25rem);
+    flex: unset;
   }
-  
-  .chart {
-    background-color: #ffffff;
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    border: 1px solid #86efac;
-    margin-bottom: 1.5rem;
-  }
-  
-  .chart-description {
-    margin-top: 1rem;
-    padding: 1rem;
-    background-color: #dcfce7;
-    border-radius: 0.5rem;
-    color: #065f46;
-    line-height: 1.6;
-    font-size: 0.9rem;
-  }
-  
-  /* Reports section */
-  .reports-section {
-    margin-bottom: 2rem;
-  }
-  
-  /* History Table */
-  .history-content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  
-  .travel-history-chart {
-    background-color: #ffffff;
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    border: 1px solid #86efac;
-  }
-  
-  .history-table {
-    background-color: #ffffff;
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    border: 1px solid #86efac;
-  }
-  
-  .history-table h3 {
-    color: #065f46;
-    margin-bottom: 1rem;
-    font-size: 1.2rem;
-  }
-  
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  
-  th, td {
-    padding: 0.75rem 1rem;
-    text-align: left;
-    border-bottom: 1px solid #dcfce7;
-  }
-  
-  th {
-    background-color: #bbf7d0;
-    color: #065f46;
-    font-weight: 600;
-  }
-  
-  tr:hover {
-    background-color: rgba(134, 239, 172, 0.1);
-  }
-  
-  /* Tips Section */
-  .tips-section {
-    margin-top: 2rem;
-  }
-  
+
   .tips-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+    grid-template-columns: 1fr;
   }
-  
-  .tip-card {
-    background-color: #ffffff;
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    border: 1px solid #86efac;
-  }
-  
-  .tip-header {
-    color: #065f46;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-    font-size: 1.1rem;
-    border-bottom: 2px solid #86efac;
-    padding-bottom: 0.5rem;
-  }
-  
-  .tip-card p {
-    color: #047857;
-    line-height: 1.6;
-  }
-  
-  /* Media Queries */
-  @media (max-width: 768px) {
-    .tips-content {
-      grid-template-columns: 1fr;
-    }
-    
-    .history-content {
-      flex-direction: column;
-    }
-  }
-  
-  /* Override recharts default tooltip */
-  .recharts-tooltip-wrapper .recharts-default-tooltip {
-    background-color: #dcfce7 !important;
-    border: 1px solid #86efac !important;
-  }
-  
-  .recharts-tooltip-label {
-    color: #065f46 !important;
-  }
-  
-  /* Animation for chart loading */
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  
-  .chart {
-    animation: fadeIn 0.5s ease-out forwards;
-  }
+}

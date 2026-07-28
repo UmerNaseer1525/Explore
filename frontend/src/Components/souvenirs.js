@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './souvenirs.css';
-
-import { ShoppingCart,BarChart,Shield, Home, Clock, Heart, Gift, Search, MapPin, Plus, Tag } from 'lucide-react';
+import { Search, MapPin, Plus, Tag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import UserSidebar from './layout/UserSidebar';
+import PageHeader from './layout/PageHeader';
 
 const Souvenirs = () => {
   const navigate = useNavigate();
-  const currentPath = window.location.pathname.toLowerCase();
   const [souvenirs, setSouvenirs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -100,73 +100,13 @@ const Souvenirs = () => {
 
   return (
     <div className="main-container">
-      <div className="sidebar">
-        <div className="sidebar-content">
-          <div className="nav-items">
-            <button
-              className={`sidebar-button ${currentPath.includes('dashboard') ? 'active' : ''}`}
-              onClick={() => navigate('/dashboard')}
-            >
-              <Home className="icon" />
-              <span className="label">Dashboard</span>
-            </button>
-
-            <button
-              className={`sidebar-button ${currentPath.includes('history') ? 'active' : ''}`}
-              onClick={() => navigate('/history')}
-            >
-              <Clock className="icon" />
-              <span className="label">History</span>
-            </button>
-
-            <button
-              className={`sidebar-button ${currentPath.includes('budget') ? 'active' : ''}`}
-              onClick={() => navigate('/budget')}
-            >
-              <ShoppingCart className="icon" />
-              <span className="label">Budget</span>
-            </button>
-
-            <button
-              className={`sidebar-button ${currentPath.includes('destinations') ? 'active' : ''}`}
-              onClick={() => navigate('/destinations')}
-            >
-              <Heart className="icon" />
-              <span className="label">Destinations</span>
-            </button>
-
-          <button
-            className={`sidebar-button ${currentPath === '/souvenirs' ? 'active' : ''}`}
-            onClick={() => navigate('/souvenirs')}
-          >
-            <Gift className="icon" />
-            <span className="label">Souvenirs</span>
-          </button>
-          <button
-            className={`sidebar-button ${currentPath === '/reports' ? 'active' : ''}`}
-            onClick={() => navigate('/reports')}
-          >
-            <BarChart className="icon" />
-            <span className="label">Reports</span>
-          </button>
-          <button
-              className={`sidebar-button ${currentPath === '/safety-guidelines' ? 'active' : ''}`}
-              onClick={() => navigate('/safety-guidelines')}
-            >
-              <Shield className="icon" />
-              <span className="label">Safety</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <UserSidebar />
 
       <div className="main-content">
-        <div className="header">
-          <h1 className="title">TRADITIONAL SOUVENIRS</h1>
-          <button className="cart-button" onClick={() => navigate('/budget')}>
-            <ShoppingCart className="icon" />
-          </button>
-        </div>
+        <PageHeader
+          title="Traditional Souvenirs"
+          subtitle="Discover authentic crafts and keepsakes from across Pakistan"
+        />
 
         <div className="souvenirs-section">
           <div className="search-filter-container">

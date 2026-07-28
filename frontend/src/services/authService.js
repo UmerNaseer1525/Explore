@@ -17,6 +17,10 @@ export const clearAuth = () => {
   localStorage.removeItem("token");
 };
 
+export const logout = () => {
+  clearAuth();
+};
+
 export const authHeaders = () => {
   const token = getToken();
   return {

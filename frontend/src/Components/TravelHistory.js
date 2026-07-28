@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import './TravelHistory.css';
 import './InterestQuiz.css';
-import { ShoppingCart, Shield, Home, Clock, Heart, Gift, BarChart } from 'lucide-react';
+import './userDashBoard.css';
 import { useNavigate } from 'react-router-dom';
 import { getStoredUser, API_BASE_URL } from '../services/authService';
+import UserSidebar from './layout/UserSidebar';
+import PageHeader from './layout/PageHeader';
 
 const formatDate = (timestamp) => {
   if (!timestamp) return '';
@@ -14,7 +16,6 @@ const formatDate = (timestamp) => {
 
 const TravelHistory = () => {
   const navigate = useNavigate();
-  const currentPath = window.location.pathname.toLowerCase();
   const [cart, setCart] = useState([]);
   const [travelHistories, setTravelHistories] = useState([]);
   const [recommendationHistory, setRecommendationHistory] = useState([]);
@@ -64,40 +65,17 @@ const TravelHistory = () => {
     fetchData();
   }, [userId]);
 
-  const Sidebar = () => (
-    <div className="sidebar">
-      <div className="nav-items">
-        {[
-          { path: '/dashboard', icon: Home, label: 'Dashboard' },
-          { path: '/history', icon: Clock, label: 'History' },
-          { path: '/budget', icon: ShoppingCart, label: 'Budget' },
-          { path: '/destinations', icon: Heart, label: 'Destinations' },
-          { path: '/souvenirs', icon: Gift, label: 'Souvenirs' },
-          { path: '/reports', icon: BarChart, label: 'Reports' },
-          { path: '/safety-guidelines', icon: Shield, label: 'Safety' },
-        ].map(({ path, icon: Icon, label }) => (
-          <button key={path} className={`sidebar-button ${currentPath === path ? 'active' : ''}`} onClick={() => navigate(path)}>
-            <Icon className="icon" /><span className="label">{label}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-
   return (
     <div className="main-container">
-      <Sidebar />
+      <UserSidebar />
 
       <div className="main-content">
-        <div className="header">
-          <h1 className="title">YOUR HISTORY</h1>
-          <div className="cart-container">
-            <button className="cart-button" onClick={() => navigate('/budget')}>
-              <ShoppingCart className="icon" />
-              {cart.length > 0 && <span className="cart-count">{cart.length}</span>}
-            </button>
-          </div>
-        </div>
+        <PageHeader
+          title="Your History"
+          subtitle="Recommendations, travel plans, and past trips"
+          showCart
+          cartCount={cart.length}
+        />
 
         {loading && <p>Loading your history...</p>}
         {error && <p className="error-text">{error}</p>}

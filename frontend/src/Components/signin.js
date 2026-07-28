@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login, setAuth, checkQuizStatus } from "../services/authService";
+import "../Components/layout/AuthPage.css";
+
+const loginPerks = [
+  "Access your personalized destination recommendations",
+  "Continue saved budget plans and travel history",
+  "Browse destinations, souvenirs, and safety guides",
+];
 
 const LogIn = () => {
   const [email, setEmail] = useState("");
@@ -38,99 +45,70 @@ const LogIn = () => {
     }
   };
 
-  const style = {
-    signIn: {
-      backgroundImage: "url(background.jpg)",
-      backgroundPosition: "center",
-      backgroundSize: "cover",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "flex-end",
-      height: "100vh",
-      width: "100%",
-    },
-    parent_div: {
-      backgroundColor: "rgba(193, 193, 193, 0.5)",
-      WebkitBackdropFilter: "blur(5px)",
-      backdropFilter: "blur(5px)",
-      marginRight: "250px",
-      width: "400px",
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-      alignItems: "center",
-      boxShadow: "1px 1px 2px rgba(255, 255, 255, 0.3) ,-1px -1px 2px rgba(255, 255, 255, 0.3)",
-      color: "white",
-      borderRadius: "20px",
-    },
-    title: { fontSize: "30px", color: "darkgreen" },
-    form_div: {
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      gap: "10px",
-      width: "100%",
-      color: "black",
-    },
-    input_area: {
-      borderRadius: "10px",
-      padding: "15px 10px",
-      width: "67%",
-      border: "none",
-      backgroundColor: "rgb(226, 226, 226)",
-    },
-    button: {
-      width: "69%",
-      borderRadius: "10px",
-      padding: "15px 0px",
-      marginTop: "20px",
-      border: "none",
-      backgroundColor: "darkgreen",
-      color: "white",
-      cursor: loading ? "not-allowed" : "pointer",
-      opacity: loading ? 0.7 : 1,
-    },
-    errorText: {
-      color: "red",
-      marginTop: "10px",
-      textAlign: "center",
-      maxWidth: "80%",
-    },
-  };
-
   return (
-    <div style={style.signIn}>
-      <div style={style.parent_div}>
-        <h2 style={style.title}>EXPLORE PAKISTAN</h2>
-        <form onSubmit={handleLogin} style={style.form_div}>
-          <label style={{ width: "67%" }}>Email</label>
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            style={style.input_area}
-            disabled={loading}
-            required
-          />
-          <label style={{ width: "67%" }}>Password</label>
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            style={style.input_area}
-            disabled={loading}
-            required
-          />
-          <button type="submit" style={style.button} disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
-          </button>
-          {error && <p style={style.errorText}>{error}</p>}
-        </form>
-        <p style={{ marginBottom: "2rem", color: "black" }}>
-          Don't have an account? <Link to={"/signup"}>Sign Up</Link>
-        </p>
+    <div className="auth-page">
+      <div
+        className="auth-visual"
+        style={{ backgroundImage: "url('/background.jpg')" }}
+      >
+        <div className="auth-visual__overlay" />
+        <div className="auth-visual__content">
+          <h2>Welcome back, explorer</h2>
+          <p>
+            Sign in to pick up where you left off — your recommendations, budgets,
+            and saved trips are waiting.
+          </p>
+          <ul className="auth-visual__list">
+            {loginPerks.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="auth-panel">
+        <div className="auth-card">
+          <div className="auth-brand">
+            <h1>Sign In</h1>
+            <p>Enter your account details to access Explore Pakistan</p>
+          </div>
+          <form onSubmit={handleLogin} className="auth-form">
+            <div className="auth-field">
+              <label htmlFor="email">Email address</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
+                required
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
+                required
+              />
+            </div>
+            {error && <p className="auth-error">{error}</p>}
+            <button type="submit" className="auth-submit" disabled={loading}>
+              {loading ? "Signing in..." : "Sign In"}
+            </button>
+          </form>
+          <p className="auth-note">
+            Admin access? Use your admin credentials to open the management dashboard.
+          </p>
+          <p className="auth-footer">
+            New here? <Link to="/signup">Create a free account</Link>
+          </p>
+        </div>
       </div>
     </div>
   );

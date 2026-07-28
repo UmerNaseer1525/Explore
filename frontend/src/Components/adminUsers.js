@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import './adminUsers.css';
-import { Home, Shield, BarChart2, Users, Map, Gift, Search, Trash2, Edit, UserX, UserCheck } from 'lucide-react';
+import { Search, Trash2, Edit, UserX, UserCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import * as api from '../api/adminApi';
+import AdminSidebar from './layout/AdminSidebar';
+import PageHeader from './layout/PageHeader';
 
 const AdminUsers = () => {
   const navigate = useNavigate();
-  const currentPath = window.location.pathname.toLowerCase();
 
   // State for user list
   const [users, setUsers] = useState([]);
@@ -119,41 +120,14 @@ const AdminUsers = () => {
 
   return (
     <div className="main-container">
-      {/* Sidebar */}
-      <div className="sidebar">
-        <div className="nav-items">
-          <button className={`sidebar-button ${currentPath === '/adminDashBoard' ? 'active' : ''}`} onClick={() => navigate('/adminDashBoard')}>
-            <Home className="icon" />
-            <span className="label">Dashboard</span>
-          </button>
-          <button className={`sidebar-button ${currentPath === '/adminUsers' ? 'active' : ''}`} onClick={() => navigate('/adminUsers')}>
-            <Users className="icon" />
-            <span className="label">Users</span>
-          </button>
-          <button className={`sidebar-button ${currentPath === '/adminDestinations' ? 'active' : ''}`} onClick={() => navigate('/adminDestinations')}>
-            <Map className="icon" />
-            <span className="label">Destinations</span>
-          </button>
-          <button className={`sidebar-button ${currentPath === '/adminSouvenirs' ? 'active' : ''}`} onClick={() => navigate('/adminSouvenirs')}>
-            <Gift className="icon" />
-            <span className="label">Souvenirs</span>
-          </button>
-          <button
-              className={`sidebar-button ${currentPath.includes('adminsafety') ? 'active' : ''}`}
-              onClick={() => navigate('/adminSafetyGuidelines')}
-            >
-              <Shield className="icon" />
-              <span className="label">Safety</span>
-            </button>
-        
-        </div>
-      </div>
-      
-      {/* Main Content */}
+      <AdminSidebar />
+
       <div className="main-content">
-        <div className="header">
-          <h1 className="title">USER MANAGEMENT</h1>
-        </div>
+        <PageHeader
+          title="User Management"
+          subtitle="Search, edit, and manage registered users"
+          showUser={false}
+        />
 
         {/* Full width user list section */}
         <div className="users-list-container full-width">

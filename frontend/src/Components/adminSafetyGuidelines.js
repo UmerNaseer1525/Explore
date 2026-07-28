@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import './adminSafetyGuidelines.css';
-import { Home, Users, Map, Gift, Shield, Search, Trash2, Edit, Plus, Save, X } from 'lucide-react';
+import { Search, Trash2, Edit, Plus, Save, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import AdminSidebar from './layout/AdminSidebar';
+import PageHeader from './layout/PageHeader';
 
 const AdminSafetyGuidelines = () => {
   const navigate = useNavigate();
-  const currentPath = window.location.pathname.toLowerCase();
   
   // Hardcoded emergency contacts
   const [emergencyContacts, setEmergencyContacts] = useState([
@@ -254,58 +255,20 @@ const AdminSafetyGuidelines = () => {
 
   return (
     <div className="main-container">
-      <div className="sidebar">
-        <div className="nav-items">
-          <button
-            className={`sidebar-button ${currentPath === '/adminDashBoard' ? 'active' : ''}`}
-            onClick={() => navigate('/adminDashBoard')}
-          >
-            <Home className="icon" />
-            <span className="label">Dashboard</span>
-          </button>
-
-          <button
-            className={`sidebar-button ${currentPath === '/adminUsers' ? 'active' : ''}`}
-            onClick={() => navigate('/adminUsers')}
-          >
-            <Users className="icon" />
-            <span className="label">Users</span>
-          </button>
-
-          <button
-            className={`sidebar-button ${currentPath === '/adminDestinations' ? 'active' : ''}`}
-            onClick={() => navigate('/adminDestinations')}
-          >
-            <Map className="icon" />
-            <span className="label">Destinations</span>
-          </button>
-
-          <button
-            className={`sidebar-button ${currentPath === '/adminSouvenirs' ? 'active' : ''}`}
-            onClick={() => navigate('/adminSouvenirs')}
-          >
-            <Gift className="icon" />
-            <span className="label">Souvenirs</span>
-          </button>
-
-          <button
-            className={`sidebar-button ${currentPath === '/adminSafetyGuidelines' ? 'active' : ''}`}
-            onClick={() => navigate('/adminSafetyGuidelines')}
-          >
-            <Shield className="icon" />
-            <span className="label">Safety</span>
-          </button>
-        </div>
-      </div>
+      <AdminSidebar />
 
       <div className="main-content">
-        <div className="header">
-          <h1 className="title">SAFETY GUIDELINES MANAGEMENT</h1>
-          <button className="save-all-button" onClick={saveAllChanges}>
-            <Save className="icon" />
-            Save All Changes
-          </button>
-        </div>
+        <PageHeader
+          title="Safety Guidelines Management"
+          subtitle="Edit safety categories and emergency contacts"
+          showUser={false}
+          actions={
+            <button type="button" className="save-all-button" onClick={saveAllChanges}>
+              <Save className="icon" />
+              Save All Changes
+            </button>
+          }
+        />
         
         <div className="admin-safety-content">
           <div className="chart-container categories-container">

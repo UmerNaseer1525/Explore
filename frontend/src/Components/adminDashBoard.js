@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import './adminDashBoard.css';
-import { Home, BarChart2, Users,Shield , Map, Gift, DollarSign, Briefcase, PieChart, TrendingUp } from 'lucide-react';
+import { DollarSign, Briefcase, PieChart, TrendingUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { LineChart, XAxis, YAxis, Tooltip, CartesianGrid, Legend, ResponsiveContainer, Line, BarChart, Bar, Cell, Pie } from 'recharts';
 import { fetchUserStats, fetchMonthlySignups } from './adminService';
+import AdminSidebar from './layout/AdminSidebar';
+import PageHeader from './layout/PageHeader';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
-  const currentPath = window.location.pathname.toLowerCase();
 
   // Sample data for graphs and stats
   const [stats, setStats] = useState({
@@ -152,59 +153,14 @@ const AdminDashboard = () => {
 
   return (
     <div className="main-container">
-      {/* Sidebar */}
-      <div className="sidebar">
-        <div className="nav-items">
-          <button
-            className={`sidebar-button ${currentPath === '/adminDashBoard' ? 'active' : ''}`}
-            onClick={() => navigate('/adminDashBoard')}
-          >
-            <Home className="icon" />
-            <span className="label">Dashboard</span>
-          </button>
+      <AdminSidebar />
 
-          <button
-            className={`sidebar-button ${currentPath === '/adminUsers' ? 'active' : ''}`}
-            onClick={() => navigate('/adminUsers')}
-          >
-            <Users className="icon" />
-            <span className="label">Users</span>
-          </button>
-
-          <button
-            className={`sidebar-button ${currentPath === '/adminDestinations' ? 'active' : ''}`}
-            onClick={() => navigate('/adminDestinations')}
-          >
-            <Map className="icon" />
-            <span className="label">Destinations</span>
-          </button>
-
-          <button
-            className={`sidebar-button ${currentPath === '/adminSouvenirs' ? 'active' : ''}`}
-            onClick={() => navigate('/adminSouvenirs')}
-          >
-            <Gift className="icon" />
-            <span className="label">Souvenirs</span>
-          </button>
-          <button
-              className={`sidebar-button ${currentPath === '/adminSafetyGuidelines' ? 'active' : ''}`}
-              onClick={() => navigate('/adminSafetyGuidelines')}
-            >
-              <Shield className="icon" />
-              <span className="label">Safety</span>
-            </button>
-        </div>
-      </div>
-     
-
-      {/* Main Content */}
       <div className="main-content">
-        <div className="header">
-          <h1 className="title">ADMIN DASHBOARD</h1>
-          
-        </div>
-
-      
+        <PageHeader
+          title="Admin Dashboard"
+          subtitle="Overview of users, signups, and platform activity"
+          showUser={false}
+        />
 
         {/* Charts Section - UPDATED */}
         <div className="charts-section">
