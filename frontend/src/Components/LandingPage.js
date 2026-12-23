@@ -91,7 +91,7 @@ const LandingPage = () => {
       <section className="landing-section">
         <div className="landing-section__header">
           <h2>Everything you need for your next trip</h2>
-          <p>From inspiration to itinerary — Explore Pakistan keeps your travel planning in one place.</p>
+          <p>From inspiration to itinerary, Explore Pakistan keeps your travel planning in one place.</p>
         </div>
         <div className="landing-features">
           {highlights.map(({ icon: Icon, title, text }) => (

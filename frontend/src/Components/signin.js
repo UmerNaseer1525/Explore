@@ -55,7 +55,7 @@ const LogIn = () => {
         <div className="auth-visual__content">
           <h2>Welcome back, explorer</h2>
           <p>
-            Sign in to pick up where you left off — your recommendations, budgets,
+            Sign in to pick up where you left off, with your recommendations and budgets,
             and saved trips are waiting.
           </p>
           <ul className="auth-visual__list">

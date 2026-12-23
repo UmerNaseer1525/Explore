@@ -135,7 +135,7 @@ const InterestQuiz = () => {
       <div className="quiz-card">
         <div className="quiz-header">
           <h1>Travel Interest Survey</h1>
-          <p>Tell us about your travel preferences — question {currentStep + 1} of {questions.length}</p>
+          <p>Tell us about your travel preferences. Question {currentStep + 1} of {questions.length}</p>
         </div>
 
         <div className="quiz-progress-bar">

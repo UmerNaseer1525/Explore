@@ -48,7 +48,7 @@ const SignUp = () => {
         <div className="auth-visual__content">
           <h2>Start your Pakistan journey</h2>
           <p>
-            Create an account to unlock personalized travel planning — from
+            Create an account to unlock personalized travel planning, from
             Lahore&apos;s heritage to Hunza&apos;s mountain trails.
           </p>
           <ul className="auth-visual__list">
@@ -63,7 +63,7 @@ const SignUp = () => {
         <div className="auth-card">
           <div className="auth-brand">
             <h1>Create Account</h1>
-            <p>Join Explore Pakistan — it only takes a minute</p>
+            <p>Join Explore Pakistan. It only takes a minute.</p>
           </div>
           <form onSubmit={handleSignUp} className="auth-form">
             <div className="auth-field">
