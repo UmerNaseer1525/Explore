@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import AdminSidebar from './layout/AdminSidebar';
 import PageHeader from './layout/PageHeader';
 
-const API_BASE_URL = 'http://localhost:8080/api/destinations';
+const API_BASE_URL = `${process.env.REACT_APP_API_URL || 'http://localhost:8080'}/api/destinations`;
 
 const AdminDestinations = () => {
   const navigate = useNavigate();

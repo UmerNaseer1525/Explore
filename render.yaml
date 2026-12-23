@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: explore-pakistan-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /hello
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: DB_PATH
+        value: /var/data/explore-pakistan.db
+    disk:
+      name: explore-pakistan-data
+      mountPath: /var/data
+      sizeGB: 1

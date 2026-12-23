@@ -6,6 +6,8 @@ import { useNavigate } from 'react-router-dom';
 import AdminSidebar from './layout/AdminSidebar';
 import PageHeader from './layout/PageHeader';
 
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
+
 const AdminSouvenirs = () => {
   const navigate = useNavigate();
   const [souvenirs, setSouvenirs] = useState([]);
@@ -37,8 +39,8 @@ const [tagError, setTagError] = useState(false);  // Add this right after
   const fetchData = async () => {
     try {
       const [souvenirsRes, tagsRes] = await Promise.all([
-        axios.get('http://localhost:8080/api/souvenirs'),
-        axios.get('http://localhost:8080/api/souvenirs/tags')
+        axios.get(`${API_BASE_URL}/api/souvenirs`),
+        axios.get(`${API_BASE_URL}/api/souvenirs/tags`)
       ]);
       
       const transformedData = transformBackendData(souvenirsRes.data);
@@ -186,7 +188,7 @@ if (isNaN(priceValue) || priceValue <= 0) {
   return;
 }
     try {
-      await axios.post('http://localhost:8080/api/souvenirs', {
+      await axios.post(`${API_BASE_URL}/api/souvenirs`, {
         souvenirName: newSouvenir.name,
         description: newSouvenir.description,
         location: newSouvenir.location,
@@ -222,7 +224,7 @@ if (isNaN(priceValue) || priceValue <= 0) {
 
   const handleDelete = async (item) => {
     try {
-      await axios.delete(`http://localhost:8080/api/souvenirs/${item.id}`);
+      await axios.delete(`${API_BASE_URL}/api/souvenirs/${item.id}`);
       await fetchData();
       showNotification("Souvenir deleted successfully", "success");
     } catch (err) {

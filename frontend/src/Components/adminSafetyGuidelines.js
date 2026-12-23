@@ -44,7 +44,7 @@ const AdminSafetyGuidelines = () => {
   useEffect(() => {
     const fetchSafetyData = async () => {
       try {
-        const response = await axios.get('http://localhost:8080/api/safety');
+        const response = await axios.get(`${process.env.REACT_APP_API_URL || 'http://localhost:8080'}/api/safety`);
         if (response.data) {
           setGuidelines(response.data.guidelines || {});
         }
@@ -77,7 +77,7 @@ const AdminSafetyGuidelines = () => {
   // Save all changes to backend (only guidelines)
   const saveAllChanges = async () => {
     try {
-      await axios.post('http://localhost:8080/api/safety', {
+      await axios.post(`${process.env.REACT_APP_API_URL || 'http://localhost:8080'}/api/safety`, {
         guidelines
         // No longer sending emergencyContacts to backend
       });

@@ -21,8 +21,8 @@ const Souvenirs = () => {
     const fetchData = async () => {
       try {
         const [souvenirsRes, tagsRes] = await Promise.all([
-          axios.get('http://localhost:8080/api/souvenirs'),
-          axios.get('http://localhost:8080/api/souvenirs/tags')
+          axios.get(`${process.env.REACT_APP_API_URL || 'http://localhost:8080'}/api/souvenirs`),
+          axios.get(`${process.env.REACT_APP_API_URL || 'http://localhost:8080'}/api/souvenirs/tags`)
         ]);
         
         const transformedData = transformBackendData(souvenirsRes.data);

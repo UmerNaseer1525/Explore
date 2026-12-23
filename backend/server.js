@@ -10,9 +10,18 @@ const quiz = require('./src/quizService');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
-const JWT_SECRET = process.env.JWT_SECRET || 'ExplorePakistanSecretKey2026ForJWTTokenGenerationMustBeLongEnough';
+const JWT_SECRET = process.env.JWT_SECRET || 'development-only-secret-change-before-production';
 
-app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
+const allowedOrigins = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.split(',').map(origin => origin.trim()).filter(Boolean)
+  : ['http://localhost:3000'];
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Origin not allowed by CORS'));
+  },
+  credentials: true,
+}));
 app.use(express.json());
 
 seed();

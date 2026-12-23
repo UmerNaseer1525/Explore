@@ -6,7 +6,7 @@ import { getStoredUser } from '../services/authService';
 import UserSidebar from './layout/UserSidebar';
 import PageHeader from './layout/PageHeader';
 
-const API_BASE_URL = 'http://localhost:8080/api/budget-calculations';
+const API_BASE_URL = `${process.env.REACT_APP_API_URL || 'http://localhost:8080'}/api/budget-calculations`;
 const CART_KEY = 'travelCart';
 
 const normalizeCartItem = (item) => {

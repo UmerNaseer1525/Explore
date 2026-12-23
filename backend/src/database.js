@@ -2,10 +2,13 @@ const { DatabaseSync } = require('node:sqlite');
 const path = require('path');
 const fs = require('fs');
 
-const dataDir = path.join(__dirname, '..', 'data');
+const dataDir = process.env.DB_PATH
+  ? path.dirname(process.env.DB_PATH)
+  : path.join(__dirname, '..', 'data');
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 
-const db = new DatabaseSync(path.join(dataDir, 'explore-pakistan.db'));
+const databaseFile = process.env.DB_PATH || path.join(dataDir, 'explore-pakistan.db');
+const db = new DatabaseSync(databaseFile);
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (

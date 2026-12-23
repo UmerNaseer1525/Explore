@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8080/api/destinations';
+const API_BASE_URL = `${process.env.REACT_APP_API_URL || 'http://localhost:8080'}/api/destinations`;
 
 export const getAllDestinations = async () => {
   try {
